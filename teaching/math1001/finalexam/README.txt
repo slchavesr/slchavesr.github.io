@@ -1,11 +1,16 @@
-MATH 1001 Final Exam Practice Center — A/B/C Build
+MATH 1001 Quantitative Reasoning Practice Center
 
 Open index.html in a web browser.
 
-This build includes:
-- Individual Topic Practice: Sets, Counting, Probability, Statistics, Units & Percentages, and Finance.
-- One randomized problem at a time with Check Answer, Hint, Worked Explanation, and New Problem.
-- A separate 30-question randomized Practice Exam covering all three Final Exam versions A, B, and C, both histogram and pie-chart outcomes, and five additional same-topic questions.
-- A/B/C exam contexts plus additional comparable scenarios and randomized numerical values.
+The site includes:
+- targeted practice organized by course topic and specific subtopic
+- randomized numbers and scenarios
+- answer checking, optional hints, and worked explanations
+- a separate mixed practice set with overall submission and worked solutions
 
-Keep index.html, style.css, and script.js in the same folder.
+Files:
+- index.html
+- style.css
+- script.js
+
+MathJax is loaded from a CDN, so an internet connection is recommended for mathematical typesetting.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MATH 1001 · Final Exam Practice</title>
+<title>MATH 1001 · Practice Center</title>
 <link rel="stylesheet" href="style.css">
 <script>
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
@@ -13,45 +13,68 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 </head>
 <body>
 <header class="site-header">
-  <div class="wrap">
-    <div class="eyebrow">KENNESAW STATE UNIVERSITY · MATH 1001</div>
-    <h1>Final Exam Practice</h1>
-    <p>30 randomized problems aligned with Final Exam Versions A, B, and C.</p>
+  <div class="wrap header-inner">
+    <div>
+      <div class="eyebrow">KENNESAW STATE UNIVERSITY · MATH 1001</div>
+      <h1>Quantitative Reasoning Practice Center</h1>
+      <p>Build confidence with targeted topic practice or a mixed randomized practice set.</p>
+    </div>
   </div>
 </header>
+
 <main class="wrap">
   <nav class="mode-tabs" aria-label="Practice center sections">
-    <button id="topicTab" type="button" class="mode-tab active">Topic practice</button>
-    <button id="examTab" type="button" class="mode-tab">Practice exam</button>
+    <button id="topicTab" type="button" class="mode-tab active">
+      <span class="tab-kicker">FOCUS</span>
+      <span>Topic practice</span>
+    </button>
+    <button id="examTab" type="button" class="mode-tab">
+      <span class="tab-kicker">MIX</span>
+      <span>Practice set</span>
+    </button>
   </nav>
 
   <section id="topicPanel">
-    <section class="intro card">
-      <h2>Individual practice by topic</h2>
-      <p>Choose a topic and work one randomized problem at a time. Problems use the same outcomes and context families represented across Final Exam.</p>
-      <nav id="topicChoices" class="topic-grid" aria-label="Practice topics"></nav>
-      <div class="toolbar">
-        <button id="newTopicProblem" type="button">↻ New problem</button>
-        <span id="topicStatus" class="muted"></span>
-      </div>
+    <section class="intro card hero-card">
+      <div class="section-kicker">TARGETED PRACTICE</div>
+      <h2>Choose exactly what you want to practice</h2>
+      <p class="lead">Select a course topic, then choose a specific subtopic. Each new problem keeps the same mathematical skill while changing the numbers and scenario.</p>
+      <nav id="topicChoices" class="topic-grid" aria-label="Course topics"></nav>
     </section>
+
+    <section class="card subtopic-card">
+      <div class="subtopic-heading">
+        <div>
+          <div class="section-kicker">SUBTOPICS</div>
+          <h2 id="subtopicHeading">Sets</h2>
+        </div>
+        <span id="topicStatus" class="status-pill"></span>
+      </div>
+      <nav id="subtopicChoices" class="subtopic-grid" aria-label="Practice subtopics"></nav>
+    </section>
+
     <div id="topicPractice"></div>
   </section>
 
   <section id="examPanel" class="hidden">
-  <section class="intro card">
-    <h2>Practice exam</h2>
-    <p><strong>Statistics:</strong> use the sample standard deviation when requested. <strong>Finance:</strong> round money to the nearest cent unless stated otherwise. Probability answers may be entered as decimals.</p>
-    <div class="toolbar">
-      <button id="newExam" type="button">↻ Generate new version</button>
-      <button id="submitExam" type="button" class="primary">Submit exam</button>
-      <span id="status" class="muted"></span>
-    </div>
-  </section>
-  <div id="exam"></div>
-  <section id="results" class="card hidden" aria-live="polite"></section>
+    <section class="intro card hero-card">
+      <div class="section-kicker">MIXED PRACTICE</div>
+      <h2>Complete a randomized practice set</h2>
+      <p class="lead">Work across the course topics in one sitting. Generate a fresh set whenever you want more practice.</p>
+      <p class="practice-note"><strong>Remember:</strong> use the sample standard deviation when requested. Round money to the nearest cent unless stated otherwise. Probability answers may be entered as decimals.</p>
+      <div class="toolbar">
+        <button id="newExam" type="button" class="secondary-action">↻ Generate new set</button>
+        <button id="submitExam" type="button" class="primary">Submit practice</button>
+        <span id="status" class="muted"></span>
+      </div>
+    </section>
+    <div id="exam"></div>
+    <section id="results" class="card hidden" aria-live="polite"></section>
   </section>
 </main>
-<footer class="wrap footer">MATH 1001 · Quantitative Reasoning</footer>
+
+<footer class="site-footer">
+  <div class="wrap">MATH 1001 · Quantitative Reasoning</div>
+</footer>
 </body>
 </html>
