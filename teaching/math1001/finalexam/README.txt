@@ -1,7 +1,11 @@
-MATH 1001 Final Exam Practice — All Versions A/B/C build
+MATH 1001 Final Exam Practice Center — A/B/C Build
 
-Combines context families and outcomes from Final Exam Versions A, B, and C.
-Each generated practice has 30 questions: 24 shared core problem types, separate pie-chart and histogram practice, and 5 additional same-topic problems.
-Numbers and contexts randomize on each new version.
+Open index.html in a web browser.
 
-Open index.html in a browser.
+This build includes:
+- Individual Topic Practice: Sets, Counting, Probability, Statistics, Units & Percentages, and Finance.
+- One randomized problem at a time with Check Answer, Hint, Worked Explanation, and New Problem.
+- A separate 30-question randomized Practice Exam covering all three Final Exam versions A, B, and C, both histogram and pie-chart outcomes, and five additional same-topic questions.
+- A/B/C exam contexts plus additional comparable scenarios and randomized numerical values.
+
+Keep index.html, style.css, and script.js in the same folder.
