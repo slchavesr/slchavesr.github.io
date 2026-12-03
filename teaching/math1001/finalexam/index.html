@@ -1,1 +1,43 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MATH 1001 | Final Practice Center</title><link rel="stylesheet" href="style.css"><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><header><div class="wrap"><p class="eyebrow">Kennesaw State University · MATH 1001</p><h1>Final Exam Practice Center</h1><p>Practice six course sections. Generate new contexts and numbers, check your work, get hints, and explore worked solutions.</p><div class="actions"><a class="cta-link" href="exam.html">Full 30-question practice exam</a><a class="cta-link secondary" href="formulas.html">Formula & conversion sheet</a></div></div></header><main class="wrap"><h2>Choose a section</h2><nav id="topics" aria-label="Course sections"></nav><section class="notice" id="intro">Select a section to explore its question types. Each card has independently randomized variations.</section><section id="questions"></section></main><footer class="wrap">Independent practice resource · Prof. Chaves · 2026 · No grades collected</footer><script defer src="script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MATH 1001 · Final Exam Practice</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="eyebrow">KENNESAW STATE UNIVERSITY · MATH 1001</div>
+    <h1>Final Exam Practice</h1>
+    <p>30 randomized problems aligned with Final Exam Versions A, B, and C.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro card">
+    <h2>Practice exam</h2>
+    <p>This version combines all three final-exam versions (A, B, and C). It contains the 24 shared core problem types, both histogram and pie-chart practice, and five additional problems from the same topics. Each generator includes contexts drawn from the three exam versions plus additional comparable scenarios, with different numbers.</p>
+    <p><strong>Statistics:</strong> use the sample standard deviation when requested. <strong>Finance:</strong> round money to the nearest cent unless stated otherwise. Probability answers may be entered as decimals.</p>
+    <details class="outcome-guide">
+      <summary><strong>Study guide: what this 30-problem version covers</strong></summary>
+      <p>The randomization explicitly includes contexts from Versions A, B, and C: study/work and cat/dog surveys; family vacations, trips, and pizza choices; license plates and sports committees; dash/swimming medals; candy and card problems; AI/tutoring tables; diabetes/flu screening; commute, pizza-delivery, and workout data; SMART Center histograms and phone-brand pie charts; employee-sales, absences-score, and sleep-score regression; both directions of speed conversion; shipping, sale-price, budget, simple-interest, mortgage, and retirement scenarios. Additional comparable contexts are mixed in as well.</p>
+      <p>The required chart outcomes appear separately: one problem constructs a pie chart from categorical frequencies and another constructs a histogram from numerical observations. Five extension questions stay within these same topics.</p>
+    </details>
+    <div class="toolbar">
+      <button id="newExam" type="button">↻ Generate new version</button>
+      <button id="submitExam" type="button" class="primary">Submit exam</button>
+      <span id="status" class="muted"></span>
+    </div>
+  </section>
+  <div id="exam"></div>
+  <section id="results" class="card hidden" aria-live="polite"></section>
+</main>
+<footer class="wrap footer">MATH 1001 · Quantitative Reasoning</footer>
+</body>
+</html>
