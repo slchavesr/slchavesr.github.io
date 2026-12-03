@@ -73,3 +73,17 @@ button{font:inherit}
 .site-footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);padding:22px 0 28px;font-size:.9rem}
 @media(max-width:800px){.topic-grid,.subtopic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.wrap{width:min(100% - 20px,1080px)}.site-header{padding:25px 0 23px}.mode-tabs{grid-template-columns:1fr}.topic-grid,.subtopic-grid{grid-template-columns:1fr}.card,.problem{padding:17px}.subtopic-heading{align-items:flex-start;flex-direction:column}.data-table{font-size:.86rem}.data-table th,.data-table td{padding:6px}.answers{grid-template-columns:1fr}}
+
+/* Interactive three-set Venn diagram */
+.venn-wrap{max-width:620px;margin:18px auto 10px;padding:10px;background:#fff;border:1px solid #d7e0e7;border-radius:14px;box-shadow:0 5px 18px rgba(20,48,73,.07)}
+.venn-svg{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointer}
+.venn-universe{fill:#fbfcfd;stroke:#667788;stroke-width:2}
+.venn-circle{fill:none;stroke:#173f67;stroke-width:3}
+.venn-shade{fill:#f2b134;fill-opacity:0;transition:fill-opacity .15s ease}
+.venn-shade.selected{fill-opacity:.48}
+.venn-set-label,.venn-u-label{font:700 20px system-ui,sans-serif;fill:#173f67;text-anchor:middle}
+.venn-u-label{text-anchor:start;font-size:17px}
+.venn-numbers text{font:800 18px system-ui,sans-serif;fill:#142b40;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.venn-hit{fill:transparent;pointer-events:all}
+.venn-svg.venn-correct{outline:3px solid #2d8a61;outline-offset:3px;border-radius:10px}
+.venn-svg.venn-incorrect{outline:3px solid #b84a4a;outline-offset:3px;border-radius:10px}
