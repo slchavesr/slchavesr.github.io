@@ -83,7 +83,22 @@ function p24Annuity(){let dep=P([50,55,60,65,70,75]),annual=P([.055,.06,.065,.07
 function p25Histogram(){let context=P(['smartA','smartB','wait','exercise']),name,data,bins;if(context==='smartA'){name='SMART Center attendance during the last twelve class days';data=Array.from({length:12},()=>R(7,52));bins=[[0,19],[20,39],[40,59]];}else if(context==='smartB'){name='SMART Center attendance during the last fourteen class days';data=Array.from({length:14},()=>R(7,55));bins=[[0,19],[20,39],[40,59]];}else if(context==='wait'){name='customer wait times (minutes)';data=Array.from({length:14},()=>R(1,39));bins=[[0,9],[10,19],[20,29],[30,39]];}else{name='daily exercise minutes';data=Array.from({length:14},()=>R(1,59));bins=[[0,14],[15,29],[30,44],[45,59]];}let freq=bins.map(([a,b])=>data.filter(x=>x>=a&&x<=b).length),labels=bins.map(([a,b])=>`[${a},${b}]`);return q('Statistics','Construct a histogram',`The following ${name} were recorded:<p><strong>${data.join(', ')}</strong></p>Using the intervals ${labels.join(', ')}, enter each frequency. The histogram preview updates from your entries.`,freq.map((x,i)=>num(labels[i],x,.001)),`Count observations in each interval. The frequencies are ${labels.map((x,i)=>`${x}: ${freq[i]}`).join('; ')}. Adjacent numerical intervals are represented by adjacent histogram bars.`,{chart:{type:'hist',labels}})}
 
 // Five additional same-topic problems.
-function p26ThreeSet(){let names=P([['swimming','yoga','cycling'],['reading','gaming','hiking'],['bus','bike','carpool']]),onlyA=R(8,18),onlyB=R(8,18),onlyC=R(8,18),ab=R(3,9),ac=R(3,9),bc=R(3,9),abc=R(2,7),none=R(4,12),exact2=ab+ac+bc,atleast=onlyA+onlyB+onlyC+ab+ac+bc+abc,N=atleast+none;return q('Sets','Three-set survey',`A survey of ${N} people records ${names[0]}, ${names[1]}, and ${names[2]}. Exactly ${onlyA} do only ${names[0]}, ${onlyB} only ${names[1]}, ${onlyC} only ${names[2]}, ${ab} exactly the first two, ${ac} exactly the first and third, ${bc} exactly the second and third, ${abc} all three, and ${none} none.`,[num('Exactly two activities',exact2),num('At least one activity',atleast)],`Exactly two = ${ab}+${ac}+${bc}=${exact2}. At least one is every interior Venn region: ${atleast} (equivalently ${N}-${none}).`)}
+function p26ThreeSet(){
+ let names=P([
+  ['Swimming','Yoga','Cycling'],['Coffee','Tea','Pastries'],['Dogs','Cats','Volunteering'],
+  ['Reading','Gaming','Hiking'],['Bus','Bike','Carpool'],['Biology','Chemistry','Physics']
+ ]);
+ let onlyA=R(12,28),onlyB=R(10,25),onlyC=R(10,25),abOnly=R(5,14),acOnly=R(5,14),bcOnly=R(5,14),abc=R(3,10),none=R(5,18);
+ let A=onlyA+abOnly+acOnly+abc,B=onlyB+abOnly+bcOnly+abc,Cc=onlyC+acOnly+bcOnly+abc;
+ let AB=abOnly+abc,AC=acOnly+abc,BC=bcOnly+abc,N=onlyA+onlyB+onlyC+abOnly+acOnly+bcOnly+abc+none;
+ let prompt=`A survey of <strong>${N}</strong> people asks about three categories: <strong>${names[0]} (A)</strong>, <strong>${names[1]} (B)</strong>, and <strong>${names[2]} (C)</strong>.<br><br>
+ ${A} selected A; ${B} selected B; ${Cc} selected C; ${AB} selected both A and B; ${AC} selected both A and C; ${BC} selected both B and C; and ${abc} selected all three. Pairwise intersection counts include people in all three categories.<br><br>
+ Use the numbered Venn diagram to determine the number of people in each region.`;
+ let answers=[onlyA,onlyB,abOnly,onlyC,acOnly,bcOnly,abc,none];
+ let parts=answers.map((v,i)=>num(`Region ${i+1}`,v,0.001));
+ let solution=`Start with Region 7 (all three) = ${abc}. Then subtract Region 7 from each pairwise intersection: Region 3 = ${AB}-${abc}=${abOnly}, Region 5 = ${AC}-${abc}=${acOnly}, Region 6 = ${BC}-${abc}=${bcOnly}. Next subtract the appropriate overlaps from each set total: Region 1 = ${A}-${abOnly}-${acOnly}-${abc}=${onlyA}; Region 2 = ${B}-${abOnly}-${bcOnly}-${abc}=${onlyB}; Region 4 = ${Cc}-${acOnly}-${bcOnly}-${abc}=${onlyC}. Finally, Region 8 = ${N}-(${answers.slice(0,7).join('+')})=${none}.`;
+ return q('Sets','Three-set survey',prompt,parts,solution,{vennDisplay:true});
+}
 function p27AtLeastOne(){let n=R(8,12),k=R(3,5),special=R(2,3),ans=C(n,k)-C(n-special,k);return q('Counting','At least one special member',`A ${k}-person committee is selected from ${n} people. ${special} of them are trained peer mentors. How many committees contain <strong>at least one</strong> peer mentor?`,[num('Committees',ans)],`Use the complement: all committees minus committees with no peer mentors. \\(\\binom{${n}}{${k}}-\\binom{${n-special}}{${k}}=${C(n,k)}-${C(n-special,k)}=${ans}\\).`)}
 function p28Bayes(){let [condition,test]=P(scenario.screening),prev=P([.15,.2,.25,.3]),sens=P([.8,.85,.9,.95]),fp=P([.03,.05,.08,.1]),positive=prev*sens+(1-prev)*fp,ans=prev*sens/positive;return q('Probability','Bayes theorem',`${Math.round(prev*100)}% of a population has ${condition}. A ${test} is positive for ${Math.round(sens*100)}% of those with ${condition} and ${Math.round(fp*100)}% of those without it. Given that the test is positive, what is the probability the person/item actually has ${condition}?`,[num('Conditional probability',ans,.001)],`First \\(P(+)=${sens}(${prev})+${fp}(${1-prev})=${D(positive,4)}\\). Then Bayes gives \\(P(D|+)=\\frac{${sens}(${prev})}{${D(positive,4)}}\\approx ${D(ans,4)}\\).`)}
 function p29GraphChoice(){let cases=[['monthly apartment rent over five years','Time-series graph'],['number of students in each academic major','Bar chart'],['distribution of 120 numerical test scores','Histogram'],['proportion of a monthly budget spent on four categories','Pie chart'],['relationship between weekly study hours and exam score','Scatterplot']], [context,answer]=P(cases),opts=shuffle(['Time-series graph','Bar chart','Histogram','Pie chart','Scatterplot']);return q('Statistics','Choose an appropriate display',`Which display is most appropriate for <strong>${context}</strong>?`,[choice('Display',opts,answer)],`The correct choice is <strong>${answer}</strong>. Choose the display based on whether the data are categorical, quantitative over intervals, paired quantitative, proportions of a whole, or measurements over time.`)}
@@ -154,43 +169,47 @@ function close(a,b,tol){return Number.isFinite(+a)&&Math.abs(+a-b)<=Math.max(tol
 function partUI(part,qid,pid){let id=`q${qid}-p${pid}`;if(part.type==='choice')return `<label class="answer">${esc(part.label)}<select id="${id}"><option value="">Select</option>${part.options.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></label>`;if(part.type==='multi')return `<div class="answer"><span>${esc(part.label)}</span><div class="choice-list">${part.options.map((x,i)=>`<label><input type="checkbox" id="${id}-${i}" value="${esc(x)}"> ${esc(x)}</label>`).join('')}</div></div>`;return `<label class="answer">${esc(part.label)}<input id="${id}" ${part.type==='number'?'type="number" step="any"':'type="text"'} placeholder="Your answer"></label>`}
 function vennSvg(id){
  const u='venn-'+id;
- return `<div class="venn-wrap"><svg class="venn-svg" id="${u}" viewBox="0 0 520 350" role="img" aria-label="Interactive three-set Venn diagram with eight numbered regions">
- <defs>
-  <clipPath id="${u}-A"><circle cx="205" cy="145" r="105"/></clipPath>
-  <clipPath id="${u}-B"><circle cx="315" cy="145" r="105"/></clipPath>
-  <clipPath id="${u}-C"><circle cx="260" cy="235" r="105"/></clipPath>
-  <mask id="${u}-notBnotC"><rect width="520" height="350" fill="white"/><circle cx="315" cy="145" r="105" fill="black"/><circle cx="260" cy="235" r="105" fill="black"/></mask>
-  <mask id="${u}-notAnotC"><rect width="520" height="350" fill="white"/><circle cx="205" cy="145" r="105" fill="black"/><circle cx="260" cy="235" r="105" fill="black"/></mask>
-  <mask id="${u}-notAnotB"><rect width="520" height="350" fill="white"/><circle cx="205" cy="145" r="105" fill="black"/><circle cx="315" cy="145" r="105" fill="black"/></mask>
-  <mask id="${u}-notC"><rect width="520" height="350" fill="white"/><circle cx="260" cy="235" r="105" fill="black"/></mask>
-  <mask id="${u}-notB"><rect width="520" height="350" fill="white"/><circle cx="315" cy="145" r="105" fill="black"/></mask>
-  <mask id="${u}-notA"><rect width="520" height="350" fill="white"/><circle cx="205" cy="145" r="105" fill="black"/></mask>
-  <mask id="${u}-outside"><rect width="520" height="350" fill="white"/><circle cx="205" cy="145" r="105" fill="black"/><circle cx="315" cy="145" r="105" fill="black"/><circle cx="260" cy="235" r="105" fill="black"/></mask>
- </defs>
- <rect x="8" y="8" width="504" height="334" rx="8" class="venn-universe"/>
- <g class="venn-shades" pointer-events="none">
-  <circle class="venn-shade" data-shade="1" cx="205" cy="145" r="105" mask="url(#${u}-notBnotC)"/>
-  <circle class="venn-shade" data-shade="2" cx="315" cy="145" r="105" mask="url(#${u}-notAnotC)"/>
-  <g clip-path="url(#${u}-A)"><circle class="venn-shade" data-shade="3" cx="315" cy="145" r="105" mask="url(#${u}-notC)"/></g>
-  <circle class="venn-shade" data-shade="4" cx="260" cy="235" r="105" mask="url(#${u}-notAnotB)"/>
-  <g clip-path="url(#${u}-A)"><circle class="venn-shade" data-shade="5" cx="260" cy="235" r="105" mask="url(#${u}-notB)"/></g>
-  <g clip-path="url(#${u}-B)"><circle class="venn-shade" data-shade="6" cx="260" cy="235" r="105" mask="url(#${u}-notA)"/></g>
-  <g clip-path="url(#${u}-A)"><g clip-path="url(#${u}-B)"><circle class="venn-shade" data-shade="7" cx="260" cy="235" r="105"/></g></g>
-  <rect class="venn-shade" data-shade="8" x="8" y="8" width="504" height="334" mask="url(#${u}-outside)"/>
- </g>
- <circle class="venn-circle" cx="205" cy="145" r="105"/><circle class="venn-circle" cx="315" cy="145" r="105"/><circle class="venn-circle" cx="260" cy="235" r="105"/>
- <text x="142" y="62" class="venn-set-label">A</text><text x="372" y="62" class="venn-set-label">B</text><text x="260" y="330" class="venn-set-label">C</text><text x="24" y="32" class="venn-u-label">U</text>
- <g class="venn-numbers" pointer-events="none">
-  <text x="151" y="137">1</text><text x="369" y="137">2</text><text x="260" y="111">3</text><text x="260" y="292">4</text><text x="201" y="218">5</text><text x="319" y="218">6</text><text x="260" y="181">7</text><text x="475" y="315">8</text>
- </g>
- <rect x="8" y="8" width="504" height="334" rx="8" class="venn-hit"/>
- </svg></div><p class="muted">Click directly inside a numbered region to toggle its shading.</p>`;
+ const regions=[
+  [1,155,130,'A only'],[2,365,130,'B only'],[3,260,112,'A and B only'],
+  [4,260,292,'C only'],[5,202,215,'A and C only'],[6,318,215,'B and C only'],
+  [7,260,178,'all three'],[8,474,310,'outside all three']
+ ];
+ return `<div class="venn-wrap">
+ <svg xmlns="http://www.w3.org/2000/svg" class="venn-svg" id="${u}" width="620" height="420" viewBox="0 0 520 350" role="img" aria-label="Interactive three-set Venn diagram with eight numbered regions" style="display:block;width:100%;max-width:620px;height:auto;background:#ffffff">
+  <rect x="8" y="8" width="504" height="334" rx="8" fill="#fbfcfd" stroke="#667788" stroke-width="2"/>
+  <circle cx="205" cy="145" r="105" fill="#eaf2f8" fill-opacity="0.34" stroke="#173f67" stroke-width="3"/>
+  <circle cx="315" cy="145" r="105" fill="#fff7e3" fill-opacity="0.34" stroke="#173f67" stroke-width="3"/>
+  <circle cx="260" cy="235" r="105" fill="#eef8f2" fill-opacity="0.34" stroke="#173f67" stroke-width="3"/>
+  <text x="142" y="55" font-size="22" font-weight="700" fill="#173f67" text-anchor="middle">A</text>
+  <text x="378" y="55" font-size="22" font-weight="700" fill="#173f67" text-anchor="middle">B</text>
+  <text x="260" y="338" font-size="22" font-weight="700" fill="#173f67" text-anchor="middle">C</text>
+  <text x="25" y="33" font-size="18" font-weight="700" fill="#173f67">U</text>
+  ${regions.map(([n,x,y,label])=>`<g class="venn-region-marker" data-region="${n}" role="button" tabindex="0" aria-label="Region ${n}: ${label}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="19" fill="#ffffff" stroke="#173f67" stroke-width="2"/><text x="${x}" y="${y+1}" font-size="17" font-weight="800" fill="#142b40" text-anchor="middle" dominant-baseline="middle" pointer-events="none">${n}</text></g>`).join('')}
+ </svg></div><p class="muted">Click a numbered region to select or deselect it.</p>`;
 }
-function vennRegionFromPoint(svg,e){let pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;pt=pt.matrixTransform(svg.getScreenCTM().inverse());let inside=(cx,cy)=>((pt.x-cx)**2+(pt.y-cy)**2)<=105**2,a=inside(205,145),b=inside(315,145),c=inside(260,235);let mask=(a?1:0)+(b?2:0)+(c?4:0);return ({1:1,2:2,3:3,4:4,5:5,6:6,7:7,0:8})[mask];}
-function bindVenn(svg,q){q._regions=[];svg.addEventListener('click',e=>{let n=vennRegionFromPoint(svg,e);q._regions=q._regions.includes(n)?q._regions.filter(v=>v!==n):[...q._regions,n];svg.querySelectorAll('.venn-shade').forEach(x=>x.classList.toggle('selected',q._regions.includes(+x.dataset.shade)));});}
+function setVennSelection(svg,q){
+ svg.querySelectorAll('.venn-region-marker').forEach(g=>{
+  const n=Number(g.dataset.region), selected=q._regions.includes(n), c=g.querySelector('circle'), t=g.querySelector('text');
+  c.setAttribute('fill',selected?'#e4a72c':'#ffffff');
+  c.setAttribute('stroke',selected?'#8a5d00':'#173f67');
+  c.setAttribute('stroke-width',selected?'3':'2');
+  t.setAttribute('fill',selected?'#172536':'#142b40');
+ });
+}
+function bindVenn(svg,q){
+ if(!svg)return;
+ q._regions=[];
+ const toggle=n=>{q._regions=q._regions.includes(n)?q._regions.filter(v=>v!==n):[...q._regions,n];setVennSelection(svg,q)};
+ svg.querySelectorAll('.venn-region-marker').forEach(g=>{
+  g.addEventListener('click',e=>{e.stopPropagation();toggle(Number(g.dataset.region))});
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(Number(g.dataset.region))}});
+ });
+ setVennSelection(svg,q);
+}
 function vennUI(q,i){return vennSvg(i)}
+function vennDisplayUI(i){return vennSvg('display-'+i).replace('Click a numbered region to select or deselect it.','Use the numbered regions when entering your answers below.')}
 function chartUI(q,i){if(!q.chart)return '';return q.chart.type==='pie'?`<div class="pie-preview" id="pie-${i}"></div><p class="muted">The sectors update from the percentages you enter.</p>`:`<div class="hist-preview" id="hist-${i}">${q.chart.labels.map((x,j)=>`<div class="hist-bar-wrap"><div class="hist-bar" id="bar-${i}-${j}"></div><div class="hist-label">${esc(x)}</div></div>`).join('')}</div>`}
-function render(){document.getElementById('exam').innerHTML=exam.map((x,i)=>`<article class="problem" id="q-${i}"><div class="topic">Question ${i+1} · ${esc(x.topic)}</div><h2>${esc(x.title)}</h2><div class="prompt">${x.prompt}</div>${x.venn?vennUI(x,i):''}${chartUI(x,i)}<div class="answers">${x.parts.map((p,j)=>partUI(p,i,j)).join('')}</div><div class="feedback" id="fb-${i}"></div><div class="solution hidden" id="sol-${i}"><h3>Worked solution</h3>${x.solution}</div></article>`).join('');
+function render(){document.getElementById('exam').innerHTML=exam.map((x,i)=>`<article class="problem" id="q-${i}"><div class="topic">Question ${i+1} · ${esc(x.topic)}</div><h2>${esc(x.title)}</h2><div class="prompt">${x.prompt}</div>${x.vennDisplay?vennDisplayUI(i):''}${x.venn?vennUI(x,i):''}${chartUI(x,i)}<div class="answers">${x.parts.map((p,j)=>partUI(p,i,j)).join('')}</div><div class="feedback" id="fb-${i}"></div><div class="solution hidden" id="sol-${i}"><h3>Worked solution</h3>${x.solution}</div></article>`).join('');
  exam.forEach((x,i)=>{if(x.venn){bindVenn(document.getElementById(`venn-${i}`),x)}if(x.chart){x.parts.forEach((p,j)=>{let el=document.getElementById(`q${i}-p${j}`);if(el)el.addEventListener('input',()=>updateChart(x,i))});updateChart(x,i)}});tex(document.getElementById('exam'));
 }
 function updateChart(q,i){let vals=q.parts.map((_,j)=>Number(document.getElementById(`q${i}-p${j}`)?.value)||0);if(q.chart.type==='pie'){let total=vals.reduce((a,b)=>a+b,0),colors=['#2c659a','#e3a346','#38a27c','#8b69ae'],start=0,stops=vals.map((v,j)=>{let a=start;start+=v;return `${colors[j%colors.length]} ${a}% ${start}%`});document.getElementById(`pie-${i}`).style.background=`conic-gradient(${stops.join(',')}${total<100?`,#e5e7eb ${total}% 100%`:''})`}else{let max=Math.max(1,...vals,...q.parts.map(p=>+p.answer));vals.forEach((v,j)=>{document.getElementById(`bar-${i}-${j}`).style.height=`${Math.min(100,100*v/max)}%`})}}
@@ -201,7 +220,7 @@ function topicPartUI(part,pid){let id=`tp-${pid}`;if(part.type==='choice')return
 function topicVennUI(q){return vennSvg('topic')}
 function topicChartUI(q){if(!q.chart)return '';return q.chart.type==='pie'?`<div class="pie-preview" id="topic-pie"></div><p class="muted">The sectors update from the percentages you enter.</p>`:`<div class="hist-preview" id="topic-hist">${q.chart.labels.map((x,j)=>`<div class="hist-bar-wrap"><div class="hist-bar" id="topic-bar-${j}"></div><div class="hist-label">${esc(x)}</div></div>`).join('')}</div>`}
 function updateTopicChart(){let q=topicQuestion;if(!q?.chart)return;let vals=q.parts.map((_,j)=>Number(document.getElementById(`tp-${j}`)?.value)||0);if(q.chart.type==='pie'){let total=vals.reduce((a,b)=>a+b,0),colors=['#2c659a','#e3a346','#38a27c','#8b69ae'],start=0,stops=vals.map((v,j)=>{let a=start;start+=v;return `${colors[j%colors.length]} ${a}% ${start}%`});document.getElementById('topic-pie').style.background=`conic-gradient(${stops.join(',')}${total<100?`,#e5e7eb ${total}% 100%`:''})`}else{let max=Math.max(1,...vals,...q.parts.map(p=>+p.answer));vals.forEach((v,j)=>{document.getElementById(`topic-bar-${j}`).style.height=`${Math.min(100,100*v/max)}%`})}}
-function renderTopicProblem(){let q=topicQuestion,host=document.getElementById('topicPractice');host.innerHTML=`<article class="problem topic-practice-card"><div class="topic">${esc(activeTopic)} · ${esc(subtopicGroups[activeTopic][activeSubtopic][0])}</div><h2>${esc(q.title)}</h2><div class="prompt">${q.prompt}</div>${q.venn?topicVennUI(q):''}${topicChartUI(q)}<div class="answers">${q.parts.map((p,j)=>topicPartUI(p,j)).join('')}</div><div class="practice-actions"><button id="checkTopic" type="button" class="primary">Check answer</button><button id="newTopicProblem" type="button">↻ New problem</button><button id="hintTopic" type="button">Hint</button><button id="solutionTopic" type="button">Worked explanation</button></div><div id="topicFeedback" class="topic-result"></div><div id="topicHint" class="hint-box hidden"></div><div id="topicSolution" class="solution hidden"><h3>Worked solution</h3>${q.solution}</div></article>`;
+function renderTopicProblem(){let q=topicQuestion,host=document.getElementById('topicPractice');host.innerHTML=`<article class="problem topic-practice-card"><div class="topic">${esc(activeTopic)} · ${esc(subtopicGroups[activeTopic][activeSubtopic][0])}</div><h2>${esc(q.title)}</h2><div class="prompt">${q.prompt}</div>${q.vennDisplay?vennDisplayUI('topic'):''}${q.venn?topicVennUI(q):''}${topicChartUI(q)}<div class="answers">${q.parts.map((p,j)=>topicPartUI(p,j)).join('')}</div><div class="practice-actions"><button id="checkTopic" type="button" class="primary">Check answer</button><button id="newTopicProblem" type="button">↻ New problem</button><button id="hintTopic" type="button">Hint</button><button id="solutionTopic" type="button">Worked explanation</button></div><div id="topicFeedback" class="topic-result"></div><div id="topicHint" class="hint-box hidden"></div><div id="topicSolution" class="solution hidden"><h3>Worked solution</h3>${q.solution}</div></article>`;
  if(q.venn){bindVenn(document.getElementById('venn-topic'),q)}
  if(q.chart){q.parts.forEach((_,j)=>{let el=document.getElementById(`tp-${j}`);if(el)el.addEventListener('input',updateTopicChart)});updateTopicChart()}
  document.getElementById('checkTopic').onclick=checkTopicAnswer;

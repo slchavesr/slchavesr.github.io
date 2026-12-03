@@ -87,3 +87,6 @@ button{font:inherit}
 .venn-hit{fill:transparent;pointer-events:all}
 .venn-svg.venn-correct{outline:3px solid #2d8a61;outline-offset:3px;border-radius:10px}
 .venn-svg.venn-incorrect{outline:3px solid #b84a4a;outline-offset:3px;border-radius:10px}
+.venn-region-marker circle{transition:fill .12s ease,stroke .12s ease,transform .12s ease;transform-box:fill-box;transform-origin:center}
+.venn-region-marker:hover circle,.venn-region-marker:focus circle{stroke:#e4a72c;stroke-width:3;transform:scale(1.08)}
+.venn-region-marker:focus{outline:none}

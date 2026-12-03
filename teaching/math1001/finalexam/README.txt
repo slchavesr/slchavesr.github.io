@@ -1,18 +1,12 @@
-MATH 1001 Quantitative Reasoning Practice Center
+MATH 1001 Practice Center
 
-Open index.html in a web browser.
+Open index.html in a web browser. Keep index.html, style.css, and script.js in the same folder.
 
-The site includes:
-- targeted practice organized by course topic and specific subtopic
-- randomized numbers and scenarios
-- answer checking, optional hints, and worked explanations
-- a separate mixed practice set with overall submission and worked solutions
+This build includes:
+- targeted topic/subtopic practice
+- mixed randomized practice
+- MathJax rendering for formulas
+- a visible inline SVG three-set Venn diagram for Venn shading
+- a visible numbered eight-region Venn diagram for three-set survey problems
 
-Files:
-- index.html
-- style.css
-- script.js
-
-MathJax is loaded from a CDN, so an internet connection is recommended for mathematical typesetting.
-
-Math rendering fix: TeX delimiters/commands are escaped correctly inside JavaScript strings; dynamic content retries MathJax typesetting if the library is still loading.
+The Venn diagrams are generated directly in the page and do not require image files.
