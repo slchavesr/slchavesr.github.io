@@ -14,3 +14,5 @@ Files:
 - script.js
 
 MathJax is loaded from a CDN, so an internet connection is recommended for mathematical typesetting.
+
+Math rendering fix: TeX delimiters/commands are escaped correctly inside JavaScript strings; dynamic content retries MathJax typesetting if the library is still loading.
