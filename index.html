@@ -1,1 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MATH 1001 | Final Practice Center</title><link rel="stylesheet" href="style.css"><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><header><div class="wrap"><p class="eyebrow">Kennesaw State University · MATH 1001</p><h1>Final Exam Practice Center</h1><p>Practice six course sections. Generate new contexts and numbers, check your work, get hints, and explore worked solutions.</p><div class="actions"><a class="cta-link" href="exam.html">Full 30-question practice exam</a><a class="cta-link secondary" href="formulas.html">Formula & conversion sheet</a></div></div></header><main class="wrap"><h2>Choose a section</h2><nav id="topics" aria-label="Course sections"></nav><section class="notice" id="intro">Select a section to explore its question types. Each card has independently randomized variations.</section><section id="questions"></section></main><footer class="wrap">Independent practice resource · Prof. Chaves · 2026 · No grades collected</footer><script defer src="script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MATH 1001 · Practice Center</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div>
+      <div class="eyebrow">KENNESAW STATE UNIVERSITY · MATH 1001</div>
+      <h1>Quantitative Reasoning Practice Center</h1>
+      <p>Build confidence with targeted topic practice or a mixed randomized practice set.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="mode-tabs" aria-label="Practice center sections">
+    <button id="topicTab" type="button" class="mode-tab active">
+      <span class="tab-kicker">FOCUS</span>
+      <span>Topic practice</span>
+    </button>
+    <button id="examTab" type="button" class="mode-tab">
+      <span class="tab-kicker">MIX</span>
+      <span>Practice set</span>
+    </button>
+  </nav>
+
+  <section id="topicPanel">
+    <section class="intro card hero-card">
+      <div class="section-kicker">TARGETED PRACTICE</div>
+      <h2>Choose exactly what you want to practice</h2>
+      <p class="lead">Select a course topic, then choose a specific subtopic. Each new problem keeps the same mathematical skill while changing the numbers and scenario.</p>
+      <nav id="topicChoices" class="topic-grid" aria-label="Course topics"></nav>
+    </section>
+
+    <section class="card subtopic-card">
+      <div class="subtopic-heading">
+        <div>
+          <div class="section-kicker">SUBTOPICS</div>
+          <h2 id="subtopicHeading">Sets</h2>
+        </div>
+        <span id="topicStatus" class="status-pill"></span>
+      </div>
+      <nav id="subtopicChoices" class="subtopic-grid" aria-label="Practice subtopics"></nav>
+    </section>
+
+    <div id="topicPractice"></div>
+  </section>
+
+  <section id="examPanel" class="hidden">
+    <section class="intro card hero-card">
+      <div class="section-kicker">MIXED PRACTICE</div>
+      <h2>Complete a randomized practice set</h2>
+      <p class="lead">Work across the course topics in one sitting. Generate a fresh set whenever you want more practice.</p>
+      <p class="practice-note"><strong>Remember:</strong> use the sample standard deviation when requested. Round money to the nearest cent unless stated otherwise. Probability answers may be entered as decimals.</p>
+      <div class="toolbar">
+        <button id="newExam" type="button" class="secondary-action">↻ Generate new set</button>
+        <button id="submitExam" type="button" class="primary">Submit practice</button>
+        <span id="status" class="muted"></span>
+      </div>
+    </section>
+    <div id="exam"></div>
+    <section id="results" class="card hidden" aria-live="polite"></section>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">MATH 1001 · Quantitative Reasoning</div>
+</footer>
+</body>
+</html>
