@@ -188,12 +188,51 @@ function vennSvg(id){
  </svg></div><p class="muted">Click a numbered region to select or deselect it.</p>`;
 }
 function setVennSelection(svg,q){
+ /* Shade the actual selected Venn regions.  This uses an off-screen canvas
+    instead of SVG masks/clip paths so it works reliably when the SVG is
+    inserted dynamically into the page. */
+ let image=svg.querySelector('.venn-selection-layer');
+ if(!image){
+  image=document.createElementNS('http://www.w3.org/2000/svg','image');
+  image.setAttribute('class','venn-selection-layer');
+  image.setAttribute('x','8');
+  image.setAttribute('y','8');
+  image.setAttribute('width','504');
+  image.setAttribute('height','334');
+  image.setAttribute('preserveAspectRatio','none');
+  image.style.pointerEvents='none';
+  const firstCircle=svg.querySelector('circle');
+  svg.insertBefore(image,firstCircle);
+ }
+ const canvas=document.createElement('canvas');
+ canvas.width=504; canvas.height=334;
+ const ctx=canvas.getContext('2d');
+ const data=ctx.createImageData(canvas.width,canvas.height);
+ const selected=new Set(q._regions||[]);
+ const regionForMask={1:1,2:2,3:3,4:4,5:5,6:6,7:7,0:8};
+ for(let y=0;y<canvas.height;y++){
+  for(let x=0;x<canvas.width;x++){
+   const sx=x+8, sy=y+8;
+   let mask=0;
+   if((sx-205)**2+(sy-145)**2<=105**2)mask|=1;
+   if((sx-315)**2+(sy-145)**2<=105**2)mask|=2;
+   if((sx-260)**2+(sy-235)**2<=105**2)mask|=4;
+   const region=regionForMask[mask];
+   if(selected.has(region)){
+    const k=4*(y*canvas.width+x);
+    data.data[k]=228; data.data[k+1]=167; data.data[k+2]=44; data.data[k+3]=118;
+   }
+  }
+ }
+ ctx.putImageData(data,0,0);
+ image.setAttribute('href',canvas.toDataURL('image/png'));
  svg.querySelectorAll('.venn-region-marker').forEach(g=>{
-  const n=Number(g.dataset.region), selected=q._regions.includes(n), c=g.querySelector('circle'), t=g.querySelector('text');
-  c.setAttribute('fill',selected?'#e4a72c':'#ffffff');
-  c.setAttribute('stroke',selected?'#8a5d00':'#173f67');
-  c.setAttribute('stroke-width',selected?'3':'2');
-  t.setAttribute('fill',selected?'#172536':'#142b40');
+  const n=Number(g.dataset.region), isSelected=selected.has(n), c=g.querySelector('circle'), t=g.querySelector('text');
+  c.setAttribute('fill',isSelected?'#e4a72c':'#ffffff');
+  c.setAttribute('stroke',isSelected?'#8a5d00':'#173f67');
+  c.setAttribute('stroke-width',isSelected?'3':'2');
+  t.setAttribute('fill',isSelected?'#172536':'#142b40');
+  g.setAttribute('aria-pressed',isSelected?'true':'false');
  });
 }
 function bindVenn(svg,q){
@@ -203,6 +242,16 @@ function bindVenn(svg,q){
  svg.querySelectorAll('.venn-region-marker').forEach(g=>{
   g.addEventListener('click',e=>{e.stopPropagation();toggle(Number(g.dataset.region))});
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(Number(g.dataset.region))}});
+ });
+ svg.addEventListener('click',e=>{
+  const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY;
+  const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+  if(p.x<8||p.x>512||p.y<8||p.y>342)return;
+  let mask=0;
+  if((p.x-205)**2+(p.y-145)**2<=105**2)mask|=1;
+  if((p.x-315)**2+(p.y-145)**2<=105**2)mask|=2;
+  if((p.x-260)**2+(p.y-235)**2<=105**2)mask|=4;
+  toggle(({1:1,2:2,3:3,4:4,5:5,6:6,7:7,0:8})[mask]);
  });
  setVennSelection(svg,q);
 }
